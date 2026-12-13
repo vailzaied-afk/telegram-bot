@@ -14,7 +14,7 @@ import java.util.List;
 
 @Service
 public class NotificationTaskScheduler {
-    private final NotificationTaskRepository  notificationTaskRepository;
+    private final NotificationTaskRepository notificationTaskRepository;
     private final TelegramBot telegramBot;
 
     public NotificationTaskScheduler(NotificationTaskRepository notificationTaskRepository, TelegramBot telegramBot) {
@@ -23,7 +23,7 @@ public class NotificationTaskScheduler {
     }
 
     @Scheduled(cron = "0 0/1 * * * *")
-    public void checkNotifications(){
+    public void checkNotifications() {
         LocalDateTime currentDateTime = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
 
         List<NotificationTask> tasks = notificationTaskRepository.findAllByNotificationDate(currentDateTime);
