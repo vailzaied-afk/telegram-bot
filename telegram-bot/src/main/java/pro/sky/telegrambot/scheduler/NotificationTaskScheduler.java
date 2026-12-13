@@ -16,12 +16,10 @@ import java.util.List;
 public class NotificationTaskScheduler {
     private final NotificationTaskRepository notificationTaskRepository;
     private final TelegramBot telegramBot;
-
     public NotificationTaskScheduler(NotificationTaskRepository notificationTaskRepository, TelegramBot telegramBot) {
         this.notificationTaskRepository = notificationTaskRepository;
         this.telegramBot = telegramBot;
     }
-
     @Scheduled(cron = "0 0/1 * * * *")
     public void checkNotifications() {
         LocalDateTime currentDateTime = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
